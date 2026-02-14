@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paragon South | High-End Web Artistry</title>
+    <meta name="description" content="Quality websites for small businesses." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: "#C5908E", // Muted Rose Gold
+              "primary-dark": "#A47573",
+              "background-light": "#f8f6f6",
+              "background-dark": "#0a0506",
+              surface: "#1a0b0f",
+            },
+            fontFamily: {
+              display: ["Manrope", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            backgroundImage: {
+              'rose-gradient': 'linear-gradient(to right, #C5908E, #E6C2BF, #C5908E)',
+            }
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        cursor: none; /* Hide default cursor for custom implementation */
+      }
+      /* Fallback for touch devices */
+      @media (pointer: coarse) {
+        body {
+          cursor: auto;
+        }
+      }
+      .liquid-gradient {
+        background: radial-gradient(circle at 50% 50%, rgba(197, 144, 142, 0.15) 0%, rgba(10, 5, 6, 0) 70%);
+      }
+      .text-gradient-rose {
+        background: linear-gradient(to right, #C5908E, #F3D0CD, #C5908E); /* Metallic Rose Gold Gradient */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: shine 5s linear infinite;
+      }
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(0,0,0,0.1);
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #C5908E;
+        border-radius: 3px;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "lucide-react": "https://esm.sh/lucide-react@^0.564.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.34.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-background-light dark:bg-background-dark text-zinc-800 dark:text-zinc-200 selection:bg-primary selection:text-white transition-colors duration-500">
+    <div id="root"></div>
+    <!-- Netlify Form Hidden Input for Detection -->
+    <form name="contact" netlify netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="service" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
